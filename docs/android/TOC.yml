@@ -10,6 +10,8 @@
           href: getting-started/installation/net-android.md
         - name: Install dependencies
           href: getting-started/installation/dependencies.md
+        - name: Android tooling versions
+          href: getting-started/installation/tooling-versions.md
   - name: Build apps
     items:
     - name: Build process

@@ -1,11 +1,14 @@
 ---
 title: "Install .NET for Android dependencies"
 description: "Learn how to install .NET for Android dependencies so you can create native Android applications."
-ms.date: 03/06/2026
+ms.date: 12/08/2026
 ---
 # Install .NET for Android dependencies
 
 In order to build .NET for Android applications you need to install the Android SDK and the Java SDK.
+
+For stable .NET 11 defaults, supported JDK limits, and commands to query your
+installed workload, see [Android tooling versions](tooling-versions.md).
 
 ## Using "InstallAndroidDependencies" target
 
@@ -13,12 +16,15 @@ The easiest way to install the required dependencies for your Android applicatio
 [`InstallAndroidDependencies`](../../building-apps/build-targets.md#installandroiddependencies)
 MSBuild target.
 
-This target will examine your application project and install the exact components which are needed.
+This target examines your application project and installs the components it requests.
+It does not lock every installed tool to an exact version. See
+[what the target installs](tooling-versions.md#what-installandroiddependencies-installs)
+for the stable .NET 11 behavior.
 If you update your project to target a new Android API you will need to run this target again
 to make sure you get the required components.
 
-For example if you are upgrading your project to target API 34 from API 32, you will only have
-API 32 installed. Running the `InstallAndroidDependencies` target will install API 34 for you.
+For example, if you have only API 36 installed and update your project to target
+API 37, run the target again to install API 37.
 
 If you do not have the Android SDK installed at all, this target can also handle installing the SDK
 on a clean machine. You can change the destination of the installation by setting the
@@ -26,7 +32,7 @@ on a clean machine. You can change the destination of the installation by settin
 MSBuild property is provided.
 
 ```dotnetcli
-dotnet build -t:InstallAndroidDependencies -f net8.0-android -p:AndroidSdkDirectory=c:\work\android-sdk -p:JavaSdkDirectory=c:\work\jdk -p:AcceptAndroidSdkLicenses=True
+dotnet build -t:InstallAndroidDependencies -f net11.0-android -p:AndroidSdkDirectory=c:\work\android-sdk -p:JavaSdkDirectory=c:\work\jdk -p:AcceptAndroidSdkLicenses=True
 ```
 
 Here are all the arguments which the target will use when installing the dependencies:
@@ -83,11 +89,17 @@ You might find it necessary to install the Android SDK manually:
     $env:ANDROID_HOME = "C:\android-sdk"
     ```
 
-For example, to install the latest platform and platform tools, use:
+For example, to install the Android API 37 platform and the stable .NET 11
+Build-Tools and Command-Line Tools defaults, use:
 
 ```console
-sdkmanager "platforms;android-34" "platform-tools" "build-tools;34.0.0" "emulator" "system-images;android-34;default;x86_64" "cmdline-tools;latest" --sdk_root=c:\android-sdk
+sdkmanager "platforms;android-37.0" "platform-tools" "build-tools;37.0.0" "cmdline-tools;21.0" --sdk_root=c:\android-sdk
 ```
+
+The `platform-tools` package name selects the version available from Google's
+repository; it does not pin the .NET workload's installer default. Use
+`InstallAndroidDependencies` when you want the workload's requested versions.
+An emulator and system image are optional and must be installed separately.
 
 Note that double-quotes should be used liberally to enclose the semicolon `;`, which is part of the component names.
 
