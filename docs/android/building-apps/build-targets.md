@@ -155,7 +155,10 @@ MSBuild /t:Install ProjectName.csproj /p:AdbTarget=-e
 ## InstallAndroidDependencies
 
 Calls the [`GetAndroidDependencies`](#getandroiddependencies) target, then installs
-the Android SDK packages specified in the `@(AndroidDependency)` item group.
+the Android SDK packages specified in the `@(AndroidDependency)` item group and,
+unless disabled, the JDK specified in `@(JavaDependency)`.
+For stable .NET 11 defaults and version selection rules, see
+[Android tooling versions](../getting-started/installation/tooling-versions.md).
 
 ```dotnetcli
 dotnet build -t:InstallAndroidDependencies -f net8.0-android "-p:AndroidSdkDirectory=<path to sdk>" "-p:JavaSdkDirectory=<path to java sdk>"

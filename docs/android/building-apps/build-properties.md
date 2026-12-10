@@ -1200,12 +1200,16 @@ the "preferred" version is *not* present, then the
 highest versioned installed build-tools package is used.
 
 The `$(AndroidSdkBuildToolsVersion)` MSBuild property contains
-the preferred build-tools version. The .NET for Android build system
-provides a default value in `Xamarin.Android.Common.targets`, and
+the preferred build-tools version. The .NET for Android workload
+provides a default value in `Xamarin.Installer.Common.props`, and
 the default value may be overridden within your project file to
 choose an alternate build-tools version, if (for example) the
 latest aapt is crashing out while a previous aapt version is known
 to work.
+
+This property is not an enforced minimum or maximum version. For stable .NET 11
+defaults and commands to query your installed workload, see
+[Android tooling versions](../getting-started/installation/tooling-versions.md).
 
 ## AndroidSigningKeyAlias
 
